@@ -7,8 +7,8 @@
     <title>Archontellis Rafail Sotirchellis — Associate Director of Engineering at GWI</title>
     <meta name="description"
         content="CV of Archontellis Rafail Sotirchellis — Associate Director of Engineering at GWI, leading the teams behind GWI's AI infrastructure and products. Go, Python, React, Kubernetes, LLMs and agents." />
-    <meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="profile" />
@@ -18,12 +18,13 @@
     <meta property="og:url" content="https://arsotirchellis.github.io/me/" />
 
     <link rel="icon"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Inter,Arial,sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3EAS%3C/text%3E%3C/svg%3E" />
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1e21'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' font-weight='600' fill='%23fcfcfb' text-anchor='middle'%3EAS%3C/text%3E%3C/svg%3E" />
 
-    <!-- Fonts -->
+    <!-- Fonts: Newsreader (display serif) + Source Sans 3 (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;500;600&display=swap"
         rel="stylesheet" />
 
     <!-- Set theme before first paint to avoid a flash -->
@@ -40,34 +41,27 @@
     <style>
         /************************************
          * DESIGN TOKENS
+         * Paper, ink, one slate-blue accent — nothing else.
          ************************************/
         :root {
-            --bg: #f6f7f9;
-            --surface: #ffffff;
-            --surface-2: #eef1f5;
-            --text: #16181d;
-            --muted: #5c6470;
-            --border: #e4e7ec;
-            --accent: #2563eb;
-            --accent-strong: #1d4ed8;
-            --accent-soft: #eff4ff;
-            --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px -12px rgba(16, 24, 40, .12);
-            --shadow-lift: 0 2px 4px rgba(16, 24, 40, .06), 0 16px 32px -16px rgba(16, 24, 40, .18);
+            --bg: #fcfcfb;
+            --text: #1c1e21;
+            --muted: #646e7a;
+            --border: #e6e8eb;
+            --accent: #3a5a7d;
+            --accent-soft: #eaeff4;
+            --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+            --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             color-scheme: light;
         }
 
         :root[data-theme="dark"] {
-            --bg: #0c0f14;
-            --surface: #141922;
-            --surface-2: #1d2430;
-            --text: #e8ebf0;
-            --muted: #98a2b3;
-            --border: #242d3c;
-            --accent: #6ea2ff;
-            --accent-strong: #8fb6ff;
-            --accent-soft: rgba(110, 162, 255, .12);
-            --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px -12px rgba(0, 0, 0, .5);
-            --shadow-lift: 0 2px 4px rgba(0, 0, 0, .4), 0 16px 32px -16px rgba(0, 0, 0, .6);
+            --bg: #14161a;
+            --text: #e6e8eb;
+            --muted: #99a3af;
+            --border: #2a2e35;
+            --accent: #8fb2d6;
+            --accent-soft: #212a34;
             color-scheme: dark;
         }
 
@@ -87,33 +81,47 @@
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: var(--sans);
             background-color: var(--bg);
             color: var(--text);
-            line-height: 1.65;
-            font-size: 16px;
+            font-size: 17px;
+            line-height: 1.7;
             -webkit-font-smoothing: antialiased;
             transition: background-color .25s ease, color .25s ease;
         }
 
         .container {
-            max-width: 880px;
+            max-width: 720px;
             margin: 0 auto;
             padding: 0 24px;
         }
 
         a {
-            color: var(--accent);
-            text-decoration: none;
+            color: var(--text);
+            text-decoration: underline;
+            text-decoration-color: var(--border);
+            text-underline-offset: 3px;
+            transition: color .15s ease, text-decoration-color .15s ease;
         }
 
         a:hover {
-            text-decoration: underline;
+            color: var(--accent);
+            text-decoration-color: var(--accent);
+        }
+
+        ::selection {
+            background: var(--accent-soft);
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
         }
 
         section {
-            scroll-margin-top: 84px;
-            margin-bottom: 56px;
+            scroll-margin-top: 72px;
+            border-top: 1px solid var(--border);
+            padding: 40px 0 48px;
         }
 
         /************************************
@@ -123,14 +131,14 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: color-mix(in srgb, var(--bg) 82%, transparent);
-            -webkit-backdrop-filter: blur(12px);
-            backdrop-filter: blur(12px);
+            background: color-mix(in srgb, var(--bg) 88%, transparent);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border);
         }
 
         .nav-inner {
-            max-width: 880px;
+            max-width: 720px;
             margin: 0 auto;
             padding: 12px 24px;
             display: flex;
@@ -139,70 +147,45 @@
         }
 
         .nav-brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 700;
-            color: var(--text);
-            letter-spacing: -.01em;
-        }
-
-        .nav-brand:hover {
+            font-family: var(--serif);
+            font-size: 1.05rem;
+            font-weight: 500;
             text-decoration: none;
-        }
-
-        .monogram {
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-            color: #fff;
-            font-size: 13px;
-            font-weight: 700;
-            display: grid;
-            place-items: center;
-            flex-shrink: 0;
         }
 
         .nav-links {
             display: flex;
-            gap: 4px;
+            gap: 20px;
             margin-left: auto;
         }
 
         .nav-links a {
             color: var(--muted);
-            font-size: .9rem;
+            font-size: .85rem;
             font-weight: 500;
-            padding: 6px 12px;
-            border-radius: 8px;
-            transition: color .15s ease, background-color .15s ease;
+            text-decoration: none;
         }
 
         .nav-links a:hover {
             color: var(--text);
-            background: var(--surface-2);
-            text-decoration: none;
         }
 
         .theme-toggle {
-            border: 1px solid var(--border);
-            background: var(--surface);
+            border: none;
+            background: none;
             color: var(--muted);
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
             cursor: pointer;
             display: grid;
             place-items: center;
-            transition: color .15s ease, border-color .15s ease, transform .15s ease;
+            transition: color .15s ease;
             flex-shrink: 0;
         }
 
         .theme-toggle:hover {
             color: var(--text);
-            border-color: var(--muted);
-            transform: translateY(-1px);
         }
 
         .theme-toggle svg {
@@ -219,179 +202,118 @@
          * HERO
          ************************************/
         .hero {
-            padding: 72px 0 48px;
+            padding: 76px 0 56px;
         }
 
         .hero .eyebrow {
-            color: var(--accent);
+            font-size: .78rem;
             font-weight: 600;
-            font-size: .95rem;
-            letter-spacing: .02em;
-            margin-bottom: 10px;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.1rem, 5.5vw, 3.1rem);
-            font-weight: 800;
-            letter-spacing: -.03em;
-            line-height: 1.12;
+            text-transform: uppercase;
+            letter-spacing: .14em;
+            color: var(--accent);
             margin-bottom: 14px;
         }
 
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(2.2rem, 6vw, 3.2rem);
+            font-weight: 600;
+            letter-spacing: -.015em;
+            line-height: 1.12;
+            text-wrap: balance;
+            margin-bottom: 16px;
+        }
+
         .hero .tagline {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 1.2rem;
             color: var(--muted);
-            font-size: 1.08rem;
-            max-width: 640px;
-            margin-bottom: 20px;
+            max-width: 34em;
+            margin-bottom: 10px;
         }
 
         .hero-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px 20px;
             color: var(--muted);
-            font-size: .92rem;
-            margin-bottom: 26px;
-        }
-
-        .hero-meta span {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-        }
-
-        .hero-meta svg {
-            width: 15px;
-            height: 15px;
-            color: var(--accent);
+            font-size: .95rem;
+            margin-bottom: 32px;
         }
 
         .hero-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
             align-items: center;
+            gap: 14px 26px;
         }
 
-        .pill {
+        .btn {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 8px 15px;
-            border: 1px solid var(--border);
-            background: var(--surface);
+            padding: 8px 18px;
+            border: 1px solid var(--text);
+            border-radius: 6px;
             color: var(--text);
-            border-radius: 999px;
+            font-size: .9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color .15s ease, color .15s ease;
+        }
+
+        .btn:hover {
+            background: var(--text);
+            color: var(--bg);
+        }
+
+        .btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--muted);
             font-size: .9rem;
             font-weight: 500;
-            transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
-        }
-
-        .pill:hover {
             text-decoration: none;
-            border-color: var(--accent);
-            transform: translateY(-1px);
-            box-shadow: var(--shadow);
         }
 
-        .pill svg {
-            width: 15px;
-            height: 15px;
-            color: var(--muted);
-        }
-
-        .pill:hover svg {
+        .contact-link:hover {
             color: var(--accent);
         }
 
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 9px 18px;
-            background: var(--accent);
-            color: #fff;
-            border: 1px solid transparent;
-            border-radius: 999px;
-            font-size: .9rem;
-            font-weight: 600;
-            transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
-        }
-
-        :root[data-theme="dark"] .btn-primary {
-            color: #0c0f14;
-        }
-
-        .btn-primary:hover {
-            text-decoration: none;
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px -6px color-mix(in srgb, var(--accent) 60%, transparent);
-        }
-
-        .btn-primary svg {
+        .contact-link svg {
             width: 15px;
             height: 15px;
         }
 
         /************************************
-         * SECTION HEADINGS
+         * SECTION LABELS
          ************************************/
         h2 {
-            font-size: 1.45rem;
-            font-weight: 700;
-            letter-spacing: -.02em;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        h2::after {
-            content: "";
-            height: 1px;
-            flex: 1;
-            background: var(--border);
-        }
-
-        /************************************
-         * CARDS
-         ************************************/
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 24px 26px;
-            box-shadow: var(--shadow);
-            transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
-        }
-
-        .card:hover {
-            border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
-            box-shadow: var(--shadow-lift);
-            transform: translateY(-2px);
-        }
-
-        .card+.card {
-            margin-top: 16px;
+            font-size: .78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .14em;
+            color: var(--muted);
+            margin-bottom: 28px;
         }
 
         /************************************
          * ABOUT
          ************************************/
         .about p {
-            margin-bottom: 14px;
-        }
-
-        .about p:last-of-type {
-            margin-bottom: 8px;
+            margin-bottom: 16px;
         }
 
         .interests {
             list-style: none;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 8px 20px;
-            margin-top: 10px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 8px 32px;
+            margin-top: 4px;
         }
 
         .interests li {
@@ -403,8 +325,8 @@
         }
 
         .interests li::before {
-            content: "▹";
-            color: var(--accent);
+            content: "—";
+            color: var(--border);
             flex-shrink: 0;
         }
 
@@ -416,174 +338,148 @@
         /************************************
          * SKILLS
          ************************************/
-        .skill-group {
+        .skills>div {
             display: grid;
-            grid-template-columns: 190px 1fr;
-            gap: 16px;
-            align-items: start;
-            padding: 14px 0;
+            grid-template-columns: 168px 1fr;
+            gap: 20px;
+            padding: 9px 0;
         }
 
-        .skill-group+.skill-group {
+        .skills>div+div {
             border-top: 1px solid var(--border);
         }
 
-        .skill-group h3 {
-            font-size: .85rem;
+        .skills dt {
+            font-size: .72rem;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: .06em;
+            letter-spacing: .1em;
             color: var(--muted);
-            padding-top: 5px;
+            padding-top: 4px;
         }
 
-        .chips {
-            list-style: none;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .chips li {
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            color: var(--text);
-            border-radius: 999px;
-            padding: 4px 12px;
-            font-size: .85rem;
-            font-weight: 500;
+        .skills dd {
+            font-size: .97rem;
         }
 
         /************************************
          * EXPERIENCE
+         * Company header, then roles in a hanging-date grid.
          ************************************/
-        .company-header {
+        .job+.job {
+            margin-top: 44px;
+        }
+
+        .job-head {
             display: flex;
             align-items: center;
             gap: 14px;
-            margin-bottom: 6px;
+            margin-bottom: 18px;
         }
 
         .company-logo {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 7px;
             object-fit: contain;
             background: #fff;
             border: 1px solid var(--border);
-            padding: 4px;
+            padding: 2px;
             flex-shrink: 0;
         }
 
-        .logo-fallback {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            background: var(--surface-2);
-            color: var(--muted);
-            display: grid;
-            place-items: center;
-            font-size: .8rem;
-            font-weight: 700;
-            letter-spacing: .03em;
-            flex-shrink: 0;
-        }
-
-        .company-header h3 {
-            font-size: 1.15rem;
-            font-weight: 700;
+        .job-head h3 {
+            font-family: var(--serif);
+            font-size: 1.3rem;
+            font-weight: 500;
             letter-spacing: -.01em;
+            line-height: 1.3;
         }
 
         .company-duration {
+            margin-left: auto;
             color: var(--muted);
-            font-size: .88rem;
-        }
-
-        /* Roles: timeline inside a company card */
-        .roles {
-            margin-top: 18px;
+            font-size: .875rem;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
         }
 
         .role {
-            position: relative;
-            padding-left: 26px;
-            padding-bottom: 22px;
+            display: grid;
+            grid-template-columns: 168px 1fr;
+            gap: 20px;
         }
 
-        .role:last-child {
-            padding-bottom: 0;
+        .role+.role {
+            margin-top: 26px;
         }
 
-        .role::before {
-            content: "";
-            position: absolute;
-            left: 5px;
-            top: 9px;
-            bottom: -6px;
-            width: 2px;
-            background: var(--border);
-        }
-
-        .role:last-child::before {
-            display: none;
-        }
-
-        .role::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 6px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--surface);
-            border: 3px solid var(--accent);
+        .role-dates {
+            color: var(--muted);
+            font-size: .875rem;
+            font-variant-numeric: tabular-nums;
+            padding-top: 3px;
         }
 
         .role h4 {
             font-size: 1.02rem;
-            font-weight: 650;
-            letter-spacing: -.01em;
-        }
-
-        .job-duration {
-            color: var(--muted);
-            font-size: .88rem;
-            margin-bottom: 6px;
+            font-weight: 600;
+            margin-bottom: 4px;
         }
 
         .role ul,
-        .experience-block>ul,
-        .experience-block ol {
-            margin: 8px 0 0 1.2rem;
+        .role ol {
+            list-style: none;
+            margin: 0;
         }
 
-        li {
+        .role li {
+            position: relative;
+            padding-left: 18px;
             margin-bottom: 6px;
+            color: var(--text);
         }
 
-        li:last-child {
-            margin-bottom: 0;
+        .role li::before {
+            content: "·";
+            position: absolute;
+            left: 2px;
+            color: var(--muted);
+            font-weight: 600;
         }
 
-        ul ul,
-        ol ul {
+        .role li li {
+            font-size: .95rem;
+        }
+
+        .role li li::before {
+            content: "–";
+            color: var(--border);
+        }
+
+        .role ul ul {
             margin-top: 6px;
         }
 
-        .experience-block ol>li {
-            margin-bottom: 14px;
+        .project-title {
+            font-weight: 600;
+        }
+
+        .role .project+.project {
+            margin-top: 14px;
         }
 
         /************************************
          * EDUCATION
          ************************************/
-        .education .card h3 {
-            font-size: 1.08rem;
-            font-weight: 700;
-            letter-spacing: -.01em;
+        .education .role h4 {
+            margin-bottom: 0;
+        }
+
+        .edu-school {
+            color: var(--muted);
+            font-size: .92rem;
+            margin-bottom: 6px;
         }
 
         /************************************
@@ -591,14 +487,17 @@
          ************************************/
         footer {
             border-top: 1px solid var(--border);
-            padding: 28px 0 40px;
+            padding: 26px 0 44px;
             color: var(--muted);
-            font-size: .88rem;
+            font-size: .85rem;
             display: flex;
             flex-wrap: wrap;
-            gap: 10px 24px;
+            gap: 8px 24px;
             justify-content: space-between;
-            align-items: center;
+        }
+
+        footer a {
+            color: var(--muted);
         }
 
         /************************************
@@ -606,8 +505,8 @@
          ************************************/
         .js .reveal {
             opacity: 0;
-            transform: translateY(14px);
-            transition: opacity .55s ease, transform .55s ease;
+            transform: translateY(8px);
+            transition: opacity .5s ease, transform .5s ease;
         }
 
         .js .reveal.in {
@@ -627,9 +526,8 @@
                 transition: none;
             }
 
-            .card,
-            .pill,
-            .btn-primary,
+            a,
+            .btn,
             .theme-toggle {
                 transition: none;
             }
@@ -638,7 +536,7 @@
         /************************************
          * RESPONSIVE
          ************************************/
-        @media (max-width: 640px) {
+        @media (max-width: 620px) {
             .nav-links {
                 display: none;
             }
@@ -648,26 +546,27 @@
             }
 
             .hero {
-                padding: 48px 0 36px;
+                padding: 52px 0 44px;
             }
 
-            .card {
-                padding: 20px;
-            }
-
-            .skill-group {
+            .role,
+            .skills>div {
                 grid-template-columns: 1fr;
-                gap: 8px;
+                gap: 4px;
             }
 
-            .skill-group h3 {
+            .role-dates,
+            .skills dt {
                 padding-top: 0;
             }
 
-            .company-logo,
-            .logo-fallback {
-                width: 38px;
-                height: 38px;
+            .job-head {
+                flex-wrap: wrap;
+            }
+
+            .company-duration {
+                margin-left: 0;
+                width: 100%;
             }
         }
 
@@ -678,7 +577,7 @@
          ************************************/
         @page {
             size: A4;
-            margin: 11mm 13mm;
+            margin: 14mm 16mm;
         }
 
         @media print {
@@ -686,56 +585,51 @@
             :root,
             :root[data-theme="dark"] {
                 --bg: #ffffff;
-                --surface: #ffffff;
-                --surface-2: #f2f4f7;
-                --text: #16181d;
+                --text: #1c1e21;
                 --muted: #555d68;
                 --border: #d9dde3;
-                --accent: #1d4ed8;
-                --accent-soft: #eff4ff;
-                --shadow: none;
-                --shadow-lift: none;
+                --accent: #2c4864;
+                --accent-soft: #eaeff4;
                 color-scheme: light;
             }
 
             body {
-                font-size: 13px;
+                font-size: 12.5px;
                 background: #fff;
             }
 
             .nav,
             .theme-toggle,
-            .btn-primary,
+            .btn,
             footer {
                 display: none !important;
             }
 
             .hero {
-                padding: 0 0 18px;
+                padding: 0 0 22px;
             }
 
             section {
-                margin-bottom: 26px;
+                padding: 22px 0 26px;
             }
 
-            .card {
-                box-shadow: none;
-                transform: none !important;
-                padding: 16px 18px;
-            }
-
-            /* Long experience cards may flow across pages; everything
-               else stays atomic so entries never split mid-thought. */
-            .card:not(.experience-block),
-            .company-header,
+            .job-head,
             .role,
-            .experience-block ol>li,
-            .experience-block>ul {
+            .education .role {
                 break-inside: avoid;
             }
 
             h2 {
                 break-after: avoid;
+                margin-bottom: 16px;
+            }
+
+            .job+.job {
+                margin-top: 26px;
+            }
+
+            .role+.role {
+                margin-top: 16px;
             }
 
             .js .reveal {
@@ -743,13 +637,8 @@
                 transform: none;
             }
 
-            .pill {
-                box-shadow: none;
-                padding: 4px 10px;
-            }
-
             a {
-                color: var(--accent);
+                text-decoration: none;
             }
         }
     </style>
@@ -761,10 +650,7 @@
     <!-- NAV -->
     <div class="nav">
         <div class="nav-inner">
-            <a class="nav-brand" href="#top">
-                <span class="monogram" aria-hidden="true">AS</span>
-                <span>Archontellis&nbsp;Sotirchellis</span>
-            </a>
+            <a class="nav-brand" href="#top">Archontellis Sotirchellis</a>
             <nav class="nav-links" aria-label="Sections">
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
@@ -792,30 +678,12 @@
             <p class="eyebrow">Associate Director of Engineering · GWI</p>
             <h1>Archontellis Rafail Sotirchellis</h1>
             <p class="tagline">
-                Leading the teams behind GWI's AI infrastructure and products.
-                Building with Go, Python, React, Kubernetes, and LLM agents.
+                Leading the teams behind GWI's AI infrastructure and products — building with Go,
+                Python, React, Kubernetes, and LLM agents.
             </p>
-            <div class="hero-meta">
-                <span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                        <circle cx="12" cy="10" r="3" />
-                    </svg>
-                    Athens, Greece
-                </span>
-                <span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3" y="4" width="18" height="16" rx="2" />
-                        <circle cx="9" cy="10" r="2" />
-                        <path d="M15 8h4M15 12h4M7 16h10" />
-                    </svg>
-                    Greek &amp; Cypriot citizen
-                </span>
-            </div>
+            <p class="hero-meta">Athens, Greece &nbsp;·&nbsp; Greek &amp; Cypriot citizen</p>
             <div class="hero-actions">
-                <a class="btn-primary" href="Archontellis-Rafail-Sotirchellis-CV.pdf" download>
+                <a class="btn" href="Archontellis-Rafail-Sotirchellis-CV.pdf" download>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" aria-hidden="true">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -824,28 +692,29 @@
                     </svg>
                     Download CV
                 </a>
-                <a class="pill" href="https://github.com/arsotirchellis" target="_blank" rel="noopener">
+                <a class="contact-link" href="https://github.com/arsotirchellis" target="_blank" rel="noopener">
                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path
                             d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
                     </svg>
                     GitHub
                 </a>
-                <a class="pill" href="https://www.linkedin.com/in/arsotirchellis" target="_blank" rel="noopener">
+                <a class="contact-link" href="https://www.linkedin.com/in/arsotirchellis" target="_blank"
+                    rel="noopener">
                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path
                             d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
                     </svg>
                     LinkedIn
                 </a>
-                <a class="pill" href="https://x.com/asotirchellis" target="_blank" rel="noopener">
+                <a class="contact-link" href="https://x.com/asotirchellis" target="_blank" rel="noopener">
                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path
                             d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
                     </svg>
                     X
                 </a>
-                <a class="pill" href="mailto:arsotirchellis@gmail.com">
+                <a class="contact-link" href="mailto:arsotirchellis@gmail.com">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" aria-hidden="true">
                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -859,7 +728,7 @@
         <!-- ABOUT -->
         <section id="about" class="reveal">
             <h2>About</h2>
-            <div class="card about">
+            <div class="about">
                 <p>
                     Born in <strong>Athens, 1995</strong>, Archontellis discovered his passion for programming in high
                     school. After studying <strong>Computer Science</strong> at the
@@ -888,55 +757,29 @@
         <!-- SKILLS -->
         <section id="skills" class="reveal">
             <h2>Skills</h2>
-            <div class="card">
-                <div class="skill-group">
-                    <h3>Languages</h3>
-                    <ul class="chips">
-                        <li>Go</li>
-                        <li>Python</li>
-                        <li>TypeScript</li>
-                        <li>C#</li>
-                        <li>SQL</li>
-                    </ul>
+            <dl class="skills">
+                <div>
+                    <dt>Languages</dt>
+                    <dd>Go · Python · TypeScript · C# · SQL</dd>
                 </div>
-                <div class="skill-group">
-                    <h3>AI &amp; ML</h3>
-                    <ul class="chips">
-                        <li>LLMs &amp; Agents</li>
-                        <li>RAG</li>
-                        <li>Vector databases</li>
-                        <li>OpenAI &amp; Anthropic APIs</li>
-                        <li>Fine-tuning (DeBERTa)</li>
-                        <li>Evaluation frameworks</li>
-                    </ul>
+                <div>
+                    <dt>AI &amp; ML</dt>
+                    <dd>LLMs &amp; agents · RAG · Vector databases · OpenAI &amp; Anthropic APIs · Fine-tuning
+                        (DeBERTa) · Evaluation frameworks</dd>
                 </div>
-                <div class="skill-group">
-                    <h3>Infrastructure</h3>
-                    <ul class="chips">
-                        <li>Kubernetes</li>
-                        <li>GCP</li>
-                        <li>Docker</li>
-                        <li>Terraform</li>
-                        <li>gRPC</li>
-                        <li>PostgreSQL</li>
-                    </ul>
+                <div>
+                    <dt>Infrastructure</dt>
+                    <dd>Kubernetes · GCP · Docker · Terraform · gRPC · PostgreSQL</dd>
                 </div>
-                <div class="skill-group">
-                    <h3>Observability</h3>
-                    <ul class="chips">
-                        <li>OpenTelemetry</li>
-                        <li>Prometheus</li>
-                        <li>Grafana Tempo</li>
-                    </ul>
+                <div>
+                    <dt>Observability</dt>
+                    <dd>OpenTelemetry · Prometheus · Grafana Tempo</dd>
                 </div>
-                <div class="skill-group">
-                    <h3>Frontend</h3>
-                    <ul class="chips">
-                        <li>React</li>
-                        <li>Micro-frontends</li>
-                    </ul>
+                <div>
+                    <dt>Frontend</dt>
+                    <dd>React · Micro-frontends</dd>
                 </div>
-            </div>
+            </dl>
         </section>
 
         <!-- EXPERIENCE -->
@@ -944,27 +787,27 @@
             <h2>Experience</h2>
 
             <!-- GWI -->
-            <div class="card experience-block">
-                <div class="company-header">
+            <article class="job">
+                <div class="job-head">
                     <img src="images/companies/GWI-logo.jpg" alt="GWI logo" class="company-logo" />
-                    <div>
-                        <h3>GWI</h3>
-                        <p class="company-duration">Mar 2020 – Present · 6+ yrs · Athens, Greece</p>
-                    </div>
+                    <h3>GWI</h3>
+                    <span class="company-duration">Mar 2020 – Present · Athens</span>
                 </div>
 
-                <div class="roles">
-                    <div class="role">
+                <div class="role">
+                    <div class="role-dates">Jul 2026 – Present</div>
+                    <div>
                         <h4>Associate Director of Engineering</h4>
-                        <p class="job-duration">Jul 2026 – Present</p>
                         <ul>
                             <li>Leading the teams responsible for GWI's AI infrastructure and products.</li>
                         </ul>
                     </div>
+                </div>
 
-                    <div class="role">
+                <div class="role">
+                    <div class="role-dates">Apr 2024 – Jul 2026</div>
+                    <div>
                         <h4>Engineering Manager</h4>
-                        <p class="job-duration">Apr 2024 – Jul 2026</p>
                         <ul>
                             <li>Led a team of senior backend, frontend, ML, and AI engineers building AI products at
                                 GWI.</li>
@@ -975,10 +818,12 @@
                                 developed evaluation frameworks, and more.</li>
                         </ul>
                     </div>
+                </div>
 
-                    <div class="role">
+                <div class="role">
+                    <div class="role-dates">Apr 2022 – Apr 2024</div>
+                    <div>
                         <h4>Senior Software Engineer</h4>
-                        <p class="job-duration">Apr 2022 – Apr 2024</p>
                         <ul>
                             <li>Built and integrated LLMs, vector databases, and related AI infra into GWI's platform.
                             </li>
@@ -993,10 +838,12 @@
                             </li>
                         </ul>
                     </div>
+                </div>
 
-                    <div class="role">
+                <div class="role">
+                    <div class="role-dates">Mar 2020 – Apr 2022</div>
+                    <div>
                         <h4>Software Engineer</h4>
-                        <p class="job-duration">Mar 2020 – Apr 2022</p>
                         <ul>
                             <li>Designed and maintained microservices and micro-frontends in Go, Python, Postgres,
                                 gRPC, Docker, Kubernetes, Terraform, and GCP.</li>
@@ -1004,92 +851,101 @@
                         </ul>
                     </div>
                 </div>
-            </div>
+            </article>
 
             <!-- Microsoft -->
-            <div class="card experience-block">
-                <div class="company-header">
+            <article class="job">
+                <div class="job-head">
                     <img src="images/companies/microsoft_logo.jpeg" alt="Microsoft logo" class="company-logo" />
+                    <h3>Microsoft (Subcontractor)</h3>
+                    <span class="company-duration">2019 – 2020 · Athens</span>
+                </div>
+                <div class="role">
+                    <div class="role-dates">2019 – 2020</div>
                     <div>
-                        <h3>Microsoft (Subcontractor)</h3>
-                        <p class="company-duration">2019 – 2020 · Athens, Greece</p>
+                        <h4>Full-Stack Engineer</h4>
+                        <ul>
+                            <li>Worked in a seven-member scrum team building an e-banking application.</li>
+                            <li><strong>Backend:</strong> .NET, C#.</li>
+                            <li><strong>Frontend:</strong> Angular 7, TypeScript, RxJS, SCSS, Angular Material.</li>
+                        </ul>
                     </div>
                 </div>
-                <ul>
-                    <li>Contributed as a <strong>Full-Stack Engineer</strong> in a seven-member scrum team building an
-                        e-banking application.</li>
-                    <li><strong>Backend:</strong> .NET, C#.</li>
-                    <li><strong>Frontend:</strong> Angular 7, TypeScript, RxJS, SCSS, Angular Material.</li>
-                </ul>
-            </div>
+            </article>
 
             <!-- Freelance -->
-            <div class="card experience-block">
-                <div class="company-header">
-                    <div class="logo-fallback" aria-hidden="true">FL</div>
+            <article class="job">
+                <div class="job-head">
+                    <h3>Software Engineer / Freelancer</h3>
+                    <span class="company-duration">2017 – 2019</span>
+                </div>
+                <div class="role">
+                    <div class="role-dates">2017 – 2019</div>
                     <div>
-                        <h3>Software Engineer / Freelancer</h3>
-                        <p class="company-duration">2017 – 2019</p>
+                        <div class="project">
+                            <p class="project-title">Driving License Platform</p>
+                            <ul>
+                                <li>Xamarin.Android &amp; Xamarin.iOS apps for students to practice driving theory.
+                                </li>
+                                <li>Angular 4 web client for driving schools to track progress.</li>
+                                <li>Backend: C# (ASP.NET Web API), hosted on Microsoft Azure.</li>
+                            </ul>
+                        </div>
+                        <div class="project">
+                            <p class="project-title">Cloud Inventory Management &amp; Analysis</p>
+                            <ul>
+                                <li>Built for a small publishing house.</li>
+                                <li>Technologies: C#, ASP.NET Web API, SQL Server, Angular 4, TypeScript, Microsoft
+                                    Azure.</li>
+                            </ul>
+                        </div>
+                        <div class="project">
+                            <p class="project-title">Android Educational Application</p>
+                            <ul>
+                                <li>Interactive barcode scanner for additional media content in books.</li>
+                                <li>Driving exam test simulators.</li>
+                                <li>Technologies: Java 8, Gradle, Android SDK.</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
-                <ol>
-                    <li>
-                        <strong>Driving License Platform</strong>
-                        <ul>
-                            <li>Xamarin.Android &amp; Xamarin.iOS apps for students to practice driving theory.</li>
-                            <li>Angular 4 web client for driving schools to track progress.</li>
-                            <li>Backend: C# (ASP.NET Web API), hosted on Microsoft Azure.</li>
-                        </ul>
-                    </li>
-                    <li>
-                        <strong>Cloud Inventory Management &amp; Analysis</strong>
-                        <ul>
-                            <li>Built for a small publishing house.</li>
-                            <li>Technologies: C#, ASP.NET Web API, SQL Server, Angular 4, TypeScript, Microsoft Azure.
-                            </li>
-                        </ul>
-                    </li>
-                    <li>
-                        <strong>Android Educational Application</strong>
-                        <ul>
-                            <li>Interactive barcode scanner for additional media content in books.</li>
-                            <li>Driving exam test simulators.</li>
-                            <li>Technologies: Java 8, Gradle, Android SDK.</li>
-                        </ul>
-                    </li>
-                </ol>
-            </div>
+            </article>
 
             <!-- Cycom -->
-            <div class="card experience-block">
-                <div class="company-header">
+            <article class="job">
+                <div class="job-head">
                     <img src="images/companies/Cycom-logo.png" alt="Cycom logo" class="company-logo" />
+                    <h3>Cycom Business Solutions</h3>
+                    <span class="company-duration">Jan – Oct 2015 · Internship</span>
+                </div>
+                <div class="role">
+                    <div class="role-dates">Jan 2015 – Oct 2015</div>
                     <div>
-                        <h3>Cycom Business Solutions LTD</h3>
-                        <p class="company-duration">Jan 2015 – Oct 2015 · 10 mos · Internship</p>
+                        <ul>
+                            <li>Specialized in the .NET ecosystem.</li>
+                            <li>Responsible for platform testing, daily progress reports, and involved in project
+                                management.</li>
+                        </ul>
                     </div>
                 </div>
-                <ul>
-                    <li>Specialized in the .NET ecosystem.</li>
-                    <li>Responsible for platform testing, daily progress reports, and involved in project management.
-                    </li>
-                </ul>
-            </div>
+            </article>
 
             <!-- ReportBrain -->
-            <div class="card experience-block">
-                <div class="company-header">
-                    <div class="logo-fallback" aria-hidden="true">RB</div>
+            <article class="job">
+                <div class="job-head">
+                    <h3>ReportBrain Limited</h3>
+                    <span class="company-duration">Jul – Sep 2014 · Internship</span>
+                </div>
+                <div class="role">
+                    <div class="role-dates">Jul 2014 – Sep 2014</div>
                     <div>
-                        <h3>ReportBrain Limited</h3>
-                        <p class="company-duration">Jul 2014 – Sep 2014 · 3 mos · Internship</p>
+                        <ul>
+                            <li>Worked with JavaScript and AngularJS.</li>
+                            <li>Gained my first experiences in agile delivery and collaboration.</li>
+                        </ul>
                     </div>
                 </div>
-                <ul>
-                    <li>Worked with JavaScript and AngularJS.</li>
-                    <li>Gained my first experiences in agile delivery and collaboration.</li>
-                </ul>
-            </div>
+            </article>
         </section>
 
         <!--
@@ -1098,40 +954,48 @@
 
         <section id="projects" class="reveal">
             <h2>Projects</h2>
-            <div class="card experience-block">
-                <div class="company-header">
-                    <div class="logo-fallback" aria-hidden="true">P1</div>
+            <article class="job">
+                <div class="job-head">
+                    <h3>Project name</h3>
+                    <span class="company-duration">2026</span>
+                </div>
+                <div class="role">
+                    <div class="role-dates"><a href="https://github.com/arsotirchellis/repo">Source</a></div>
                     <div>
-                        <h3>Project name</h3>
-                        <p class="company-duration">2026 · <a href="https://github.com/arsotirchellis/repo">Source</a></p>
+                        <ul>
+                            <li>One-sentence description of what it does and why it exists.</li>
+                            <li>Technologies: Go, React.</li>
+                        </ul>
                     </div>
                 </div>
-                <p>One-sentence description of what it does and why it exists.</p>
-                <ul class="chips" style="margin-top: 12px;">
-                    <li>Go</li>
-                    <li>React</li>
-                </ul>
-            </div>
+            </article>
         </section>
         -->
 
         <!-- EDUCATION -->
         <section id="education" class="education reveal">
             <h2>Education</h2>
-            <div class="card">
-                <h3>BSc Computer Science</h3>
-                <p class="job-duration">Athens University of Economics and Business · Graduated Sep 2018</p>
-                <ul>
-                    <li>Outstanding performance in Software Development, Database Design, Java, Data Structures, AI,
-                        and C++.</li>
-                    <li>Led multiple programming projects (Connect-4 with AI, ID3 decision trees, C++ image
-                        processing).</li>
-                    <li>Specialized in Databases, Knowledge Management, Operational Research, and IT Economics.</li>
-                </ul>
+            <div class="role">
+                <div class="role-dates">2013 – 2018</div>
+                <div>
+                    <h4>BSc Computer Science</h4>
+                    <p class="edu-school">Athens University of Economics and Business · Graduated Sep 2018</p>
+                    <ul>
+                        <li>Outstanding performance in Software Development, Database Design, Java, Data Structures,
+                            AI, and C++.</li>
+                        <li>Led multiple programming projects (Connect-4 with AI, ID3 decision trees, C++ image
+                            processing).</li>
+                        <li>Specialized in Databases, Knowledge Management, Operational Research, and IT Economics.
+                        </li>
+                    </ul>
+                </div>
             </div>
-            <div class="card">
-                <h3>High School Diploma</h3>
-                <p class="job-duration">Papagos Public School, Athens, Greece · Graduated May 2013</p>
+            <div class="role" style="margin-top: 26px;">
+                <div class="role-dates">2013</div>
+                <div>
+                    <h4>High School Diploma</h4>
+                    <p class="edu-school">Papagos Public School, Athens, Greece · Graduated May 2013</p>
+                </div>
             </div>
         </section>
 

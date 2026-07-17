@@ -1,0 +1,557 @@
+/*
+ * "Typeset" design system — drop-in stylesheet.
+ * Canonical spec: DESIGN.md. Used by starter.html.
+ *
+ * NOTE: index.html inlines these rules to stay self-contained.
+ * When you change something here, mirror it there (and vice versa).
+ *
+ * Requires the fonts:
+ * https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;500;600&display=swap
+ */
+
+/* ------------------------------------
+ * TOKENS
+ * Paper, ink, one slate-blue accent — nothing else.
+ * ------------------------------------ */
+:root {
+    --bg: #fcfcfb;
+    --text: #1c1e21;
+    --muted: #646e7a;
+    --border: #e6e8eb;
+    --accent: #3a5a7d;
+    --accent-soft: #eaeff4;
+    --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    --bg: #14161a;
+    --text: #e6e8eb;
+    --muted: #99a3af;
+    --border: #2a2e35;
+    --accent: #8fb2d6;
+    --accent-soft: #212a34;
+    color-scheme: dark;
+}
+
+/* ------------------------------------
+ * BASE
+ * ------------------------------------ */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--sans);
+    background-color: var(--bg);
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .25s ease, color .25s ease;
+}
+
+.container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
+    transition: color .15s ease, text-decoration-color .15s ease;
+}
+
+a:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+}
+
+::selection {
+    background: var(--accent-soft);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+section {
+    scroll-margin-top: 72px;
+    border-top: 1px solid var(--border);
+    padding: 40px 0 48px;
+}
+
+/* Section label */
+h2 {
+    font-size: .78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--muted);
+    margin-bottom: 28px;
+}
+
+/* ------------------------------------
+ * NAV
+ * ------------------------------------ */
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-brand {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    margin-left: auto;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: .85rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: var(--text);
+}
+
+.theme-toggle {
+    border: none;
+    background: none;
+    color: var(--muted);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: color .15s ease;
+    flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+    color: var(--text);
+}
+
+.theme-toggle svg {
+    width: 17px;
+    height: 17px;
+}
+
+:root[data-theme="light"] .icon-sun,
+:root[data-theme="dark"] .icon-moon {
+    display: none;
+}
+
+/* ------------------------------------
+ * HERO
+ * ------------------------------------ */
+.hero {
+    padding: 76px 0 56px;
+}
+
+.hero .eyebrow {
+    font-size: .78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--accent);
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    font-weight: 600;
+    letter-spacing: -.015em;
+    line-height: 1.12;
+    text-wrap: balance;
+    margin-bottom: 16px;
+}
+
+.hero .tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--muted);
+    max-width: 34em;
+    margin-bottom: 10px;
+}
+
+.hero-meta {
+    color: var(--muted);
+    font-size: .95rem;
+    margin-bottom: 32px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 26px;
+}
+
+/* ------------------------------------
+ * BUTTON & CONTACT LINKS
+ * ------------------------------------ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border: 1px solid var(--text);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.btn:hover {
+    background: var(--text);
+    color: var(--bg);
+}
+
+.btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+.contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: .9rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.contact-link:hover {
+    color: var(--accent);
+}
+
+.contact-link svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* ------------------------------------
+ * HANGING-DATE GRID
+ * The signature pattern: muted tabular dates left, content right.
+ * ------------------------------------ */
+.role {
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    gap: 20px;
+}
+
+.role+.role {
+    margin-top: 26px;
+}
+
+.role-dates {
+    color: var(--muted);
+    font-size: .875rem;
+    font-variant-numeric: tabular-nums;
+    padding-top: 3px;
+}
+
+.role h4 {
+    font-size: 1.02rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.role ul,
+.role ol {
+    list-style: none;
+    margin: 0;
+}
+
+.role li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 6px;
+    color: var(--text);
+}
+
+.role li::before {
+    content: "·";
+    position: absolute;
+    left: 2px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.role li li {
+    font-size: .95rem;
+}
+
+.role li li::before {
+    content: "–";
+    color: var(--border);
+}
+
+.role ul ul {
+    margin-top: 6px;
+}
+
+/* Company / group header above a set of roles */
+.job+.job {
+    margin-top: 44px;
+}
+
+.job-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.company-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    object-fit: contain;
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 2px;
+    flex-shrink: 0;
+}
+
+.job-head h3 {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    line-height: 1.3;
+}
+
+.company-duration {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: .875rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* ------------------------------------
+ * DEFINITION ROWS (skills-style)
+ * ------------------------------------ */
+.skills>div {
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    gap: 20px;
+    padding: 9px 0;
+}
+
+.skills>div+div {
+    border-top: 1px solid var(--border);
+}
+
+.skills dt {
+    font-size: .72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--muted);
+    padding-top: 4px;
+}
+
+.skills dd {
+    font-size: .97rem;
+}
+
+/* ------------------------------------
+ * FOOTER
+ * ------------------------------------ */
+footer {
+    border-top: 1px solid var(--border);
+    padding: 26px 0 44px;
+    color: var(--muted);
+    font-size: .85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    justify-content: space-between;
+}
+
+footer a {
+    color: var(--muted);
+}
+
+/* ------------------------------------
+ * REVEAL ANIMATION
+ * ------------------------------------ */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .5s ease, transform .5s ease;
+}
+
+.js .reveal.in {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    a,
+    .btn,
+    .theme-toggle {
+        transition: none;
+    }
+}
+
+/* ------------------------------------
+ * RESPONSIVE
+ * ------------------------------------ */
+@media (max-width: 620px) {
+    .nav-links {
+        display: none;
+    }
+
+    .nav-inner {
+        justify-content: space-between;
+    }
+
+    .hero {
+        padding: 52px 0 44px;
+    }
+
+    .role,
+    .skills>div {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .role-dates,
+    .skills dt {
+        padding-top: 0;
+    }
+
+    .job-head {
+        flex-wrap: wrap;
+    }
+
+    .company-duration {
+        margin-left: 0;
+        width: 100%;
+    }
+}
+
+/* ------------------------------------
+ * PRINT
+ * ------------------------------------ */
+@page {
+    size: A4;
+    margin: 14mm 16mm;
+}
+
+@media print {
+
+    :root,
+    :root[data-theme="dark"] {
+        --bg: #ffffff;
+        --text: #1c1e21;
+        --muted: #555d68;
+        --border: #d9dde3;
+        --accent: #2c4864;
+        --accent-soft: #eaeff4;
+        color-scheme: light;
+    }
+
+    body {
+        font-size: 12.5px;
+        background: #fff;
+    }
+
+    .nav,
+    .theme-toggle,
+    .btn,
+    footer {
+        display: none !important;
+    }
+
+    .hero {
+        padding: 0 0 22px;
+    }
+
+    section {
+        padding: 22px 0 26px;
+    }
+
+    .job-head,
+    .role {
+        break-inside: avoid;
+    }
+
+    h2 {
+        break-after: avoid;
+        margin-bottom: 16px;
+    }
+
+    .job+.job {
+        margin-top: 26px;
+    }
+
+    .role+.role {
+        margin-top: 16px;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    a {
+        text-decoration: none;
+    }
+}

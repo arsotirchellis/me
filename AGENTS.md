@@ -15,18 +15,37 @@ of Engineering at GWI). A single static page, no build step, no framework.
 | `Archontellis-Rafail-Sotirchellis-CV.pdf` | Pre-generated CV download, committed to the repo. The "Download CV" button links to it. |
 | `scripts/generate-pdf.sh` | Regenerates the PDF from `index.html` via headless Chrome. |
 | `images/companies/` | Company logos shown in the Experience section. |
+| `design-system/` | The "Typeset" design system: `DESIGN.md` (canonical spec), `tokens.css` (drop-in stylesheet), `starter.html` (blank wired-up page). `index.html` inlines these rules — changes must be mirrored both ways. |
+
+## Design direction (keep this)
+
+The page is set like a finely typeset document, not a web app: **minimal,
+quiet, few colors**. Hairlines and whitespace separate sections — no cards, no
+chips, no gradients, no hover-lift effects. Don't add visual chrome; add
+hierarchy through type.
+
+- **Type:** Newsreader (serif) for the name, italic tagline, and company
+  names; Source Sans 3 for everything else. Section headings are small-caps
+  letter-spaced labels. Dates use `font-variant-numeric: tabular-nums`.
+- **Color:** paper, ink, muted blue-grey, hairline border, and **one** slate
+  accent (`--accent`) used sparingly — eyebrow, link hover, focus rings.
+  Company logos are the only other color on the page.
+- **Layout:** a single ~720px reading column. Experience uses a hanging-date
+  grid (`.role`: 168px muted date column + content). Skills are a `<dl>` of
+  definition rows, values separated by middots.
 
 ## Architecture decisions (keep these)
 
 - **One self-contained `index.html`.** No bundler, no CSS/JS files, no npm.
-  The only external requests are Google Fonts (Inter). Icons are inline SVG —
-  do not reintroduce icon-font CDNs (Font Awesome was removed deliberately).
+  The only external requests are Google Fonts (Newsreader + Source Sans 3).
+  Icons are inline SVG — do not reintroduce icon-font CDNs (Font Awesome was
+  removed deliberately).
 - **Theming** uses CSS custom properties on `:root` (light) and
   `:root[data-theme="dark"]`. A tiny inline `<script>` in `<head>` sets
   `data-theme` before first paint (system preference, overridden by the
   `theme` key in `localStorage` when the user has clicked the toggle).
-  When adding styles, always use the tokens (`--bg`, `--surface`, `--text`,
-  `--muted`, `--border`, `--accent`, …) — never hardcoded colors — so both
+  When adding styles, always use the tokens (`--bg`, `--text`, `--muted`,
+  `--border`, `--accent`, `--accent-soft`) — never hardcoded colors — so both
   themes and print keep working.
 - **Scroll-reveal**: sections carry `class="reveal"`; an IntersectionObserver
   adds `.in`. Animations are disabled under `prefers-reduced-motion` and
@@ -55,12 +74,13 @@ the page's `@media print` styles and committed:
 ## Editing content
 
 - **New role at an existing company:** add a `<div class="role">` at the *top*
-  of that company's `.roles` list (newest first), with `<h4>` title,
-  `<p class="job-duration">` dates, and a `<ul>` of bullets. Close the previous
-  role's date range.
-- **New company:** copy an existing `.card.experience-block`. Use a 44px logo
-  in `images/companies/` (any format, shown on a white chip), or the
-  `.logo-fallback` div with initials when there is no logo.
+  of that company's roles (newest first): a `.role-dates` cell, then a `<div>`
+  with `<h4>` title and a `<ul>` of bullets. Close the previous role's date
+  range.
+- **New company:** copy an existing `<article class="job">` — a `.job-head`
+  (optional 32px logo from `images/companies/`, serif `<h3>`, right-aligned
+  `.company-duration`) followed by `.role` blocks. Companies without a logo
+  simply omit the `<img>`.
 - **Job title changes** must be reflected in four places: `<title>`,
   meta/OG descriptions, the hero eyebrow + tagline, and the JSON-LD block.
 - **Projects section (planned):** a commented-out template already exists in

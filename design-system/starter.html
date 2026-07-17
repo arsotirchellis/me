@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Starter — Typeset design system</title>
+    <meta name="description" content="Blank page wired up with the Typeset design system." />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+
+    <!-- Set theme before first paint to avoid a flash -->
+    <script>
+        (function () {
+            var stored = null;
+            try { stored = localStorage.getItem('theme'); } catch (e) { }
+            var dark = stored ? stored === 'dark'
+                : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        })();
+    </script>
+
+    <link rel="stylesheet" href="tokens.css" />
+</head>
+
+<body>
+    <script>document.body.classList.add('js');</script>
+
+    <!-- NAV -->
+    <div class="nav">
+        <div class="nav-inner">
+            <a class="nav-brand" href="#top">Page Title</a>
+            <nav class="nav-links" aria-label="Sections">
+                <a href="#section-one">Section one</a>
+                <a href="#section-two">Section two</a>
+            </nav>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="container" id="top">
+
+        <!-- HERO -->
+        <header class="hero">
+            <p class="eyebrow">Eyebrow · Context</p>
+            <h1>A Display Headline Set in Newsreader</h1>
+            <p class="tagline">An italic serif tagline that frames the page in one calm sentence.</p>
+            <p class="hero-meta">Meta line · Secondary detail</p>
+            <div class="hero-actions">
+                <a class="btn" href="#">Primary action</a>
+                <a class="contact-link" href="#">Quiet link</a>
+                <a class="contact-link" href="#">Another link</a>
+            </div>
+        </header>
+
+        <!-- SECTION: hanging-date grid -->
+        <section id="section-one" class="reveal">
+            <h2>Section one</h2>
+            <article class="job">
+                <div class="job-head">
+                    <h3>Group heading</h3>
+                    <span class="company-duration">2024 – Present</span>
+                </div>
+                <div class="role">
+                    <div class="role-dates">Jan 2026 – Present</div>
+                    <div>
+                        <h4>Entry title</h4>
+                        <ul>
+                            <li>First point, set in the body face with a muted middot marker.</li>
+                            <li>Second point, with a nested list:
+                                <ul>
+                                    <li><strong>Nested detail</strong> at a slightly smaller size.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="role">
+                    <div class="role-dates">2024 – 2026</div>
+                    <div>
+                        <h4>Earlier entry</h4>
+                        <ul>
+                            <li>Chronology reads down the muted left column.</li>
+                        </ul>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- SECTION: definition rows -->
+        <section id="section-two" class="reveal">
+            <h2>Section two</h2>
+            <dl class="skills">
+                <div>
+                    <dt>Label</dt>
+                    <dd>Value one · Value two · Value three</dd>
+                </div>
+                <div>
+                    <dt>Another</dt>
+                    <dd>Values separated by middots, never chips.</dd>
+                </div>
+            </dl>
+        </section>
+
+        <footer>
+            <span>© 2026 Your Name</span>
+            <span><a href="#">A footer link</a></span>
+        </footer>
+    </div>
+
+    <script>
+        // Theme toggle
+        document.getElementById('themeToggle').addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            document.documentElement.dataset.theme = next;
+            try { localStorage.setItem('theme', next); } catch (e) { }
+        });
+
+        // Follow system theme changes unless the user picked one explicitly
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+            var stored = null;
+            try { stored = localStorage.getItem('theme'); } catch (err) { }
+            if (!stored) document.documentElement.dataset.theme = e.matches ? 'dark' : 'light';
+        });
+
+        // Reveal sections on scroll
+        var reveals = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: '0px 0px -8% 0px' });
+            reveals.forEach(function (el) { observer.observe(el); });
+        } else {
+            reveals.forEach(function (el) { el.classList.add('in'); });
+        }
+    </script>
+</body>
+
+</html>
