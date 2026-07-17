@@ -1,0 +1,1 @@
+Canonical source: ../../../.agents/skills/frontend-design/LICENSE.txt
