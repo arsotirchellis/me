@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Note: The MIT License above applies to the HTML/CSS/JS templates, the Typeset
-design system (`design-system/`), scripts (`scripts/`), and workflow files.
-Personal biographical/CV text remains copyright Archontellis Rafail
-Sotirchellis, and third-party company logos in `images/companies/` remain the
-trademarks/property of their respective owners.
