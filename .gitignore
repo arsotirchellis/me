@@ -1,0 +1,19 @@
+# OS & editor metadata
+.DS_Store
+._*
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local agent & environment overrides
+.claude/settings.local.json
+CLAUDE.local.md
+.env
+.env.*
+
+# Temporary build / preview outputs
+_site/
+*.tmp
